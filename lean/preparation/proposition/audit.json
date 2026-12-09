@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Time zero is the all-ones word and time n is the all-zeros word. Empty factors add only a comparison of zero with zero.",
+      "clause": "original-generator",
+      "conclusion": "At time t a coordinate is 1 exactly when its rank is at least t.",
+      "definitions": "Definition 2 compares every contiguous factor with the equally long prefix. In Definition 6, source component t+1 is the word after t flips. The inverse flip order maps each zero-based coordinate to its zero-based flip rank.",
+      "dependencies": "rankAt decodes the Equiv, chainWord gives binary entries, and ones only reads coordinates inside the factor.",
+      "hypotheses": "Each of the n+1 original states must be prefix normal.",
+      "nonvacuity": "The one-coordinate generator supplies the smallest instance. At every positive length, decreasing flip order supplies a valid generator.",
+      "quantifiers": "All positive lengths, all permutations, and slots 0 through n inclusive.",
+      "scope_and_credit": "Adamson, Dudey, Fleischmann and Huch, arXiv:2508.19619v1, Definitions 2 and 6, pp. 4–5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time k+1 contains c_k followed by a 0, as required by the flip recurrence. Slot 0 is valid. Slot n fails because c_n followed by a 1 begins with 0 and has a one-letter factor equal to 1.",
+      "clause": "insert-largest",
+      "conclusion": "At times t ≤ k the extended state is c_t followed by a 1. At times t > k it is c_(t−1) followed by a 0.",
+      "definitions": "The new coordinate n receives rank k. Existing ranks below k stay fixed and the others rise by one. Bijection of the old ranks makes the new in-range ranks exactly 0 through n, each occurring once.",
+      "dependencies": "insertRank and chainWord implement Definition 6 directly, including the state immediately after the insertion flip.",
+      "hypotheses": "The input is a valid generator of length n and k lies between 0 and n.",
+      "nonvacuity": "At n=1 the initial slot gives the chain 11, 10, 00 and the final slot gives the non-prefix-normal state 01.",
+      "quantifiers": "Every admissible slot and every state of the length n+1 chain are included.",
+      "scope_and_credit": "The p. 15 insertion paragraph fixes the operation. The displayed chain there omits the state immediately after the new flip and repeats the all-zero endpoint. The recurrence in Definition 6 fixes the indexing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ℓ=0 comparison detects a trailing 1 against a zero first bit. It fails at c_n, so a first failure always exists for n>0.",
+      "clause": "all-valid-slots",
+      "conclusion": "An old factor inherits its bound, and the full word compares to itself. The remaining comparisons are exactly the strict suffix-count inequalities. Their first failure gives the cutoff because increasing k retains every earlier comparison.",
+      "definitions": "In c_t followed by a 1, a proper factor using the new coordinate is a suffix of length ℓ+1 and has one more 1 than the old suffix of length ℓ.",
+      "dependencies": "The target expresses the entire biconditional using only bounded contiguous factor counts. The independently compiled solution proves both directions from the frozen target.",
+      "hypotheses": "Original states are prefix normal. Remark 21 gives preservation under appending zero.",
+      "nonvacuity": "For σ=(2,3,1), the slot after two flips fails at the earlier extension 1011, whose suffix 11 beats its prefix 10, even though the slot-time extension 1001 is prefix normal.",
+      "quantifiers": "For every time t from 0 through k, every original suffix length ℓ from 0 through n−1 is tested.",
+      "scope_and_credit": "The authors give the factor test in Theorem 20, the trailing-zero fact in Remark 21, and the increasing-slot algorithm after Proposition 25. Proposition 24 concerns existence of an extendable parent. The displayed suffix-count inequalities are the direct specialization for a fixed chain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2b89ef0e793b512253bd270766488691c62ed31b848926bba593b80d3078bc4e",
+  "repository": "lean4human/L4H-20261209-012548-1DB9-PrefixNormalWordChainGeneratorInsertion",
+  "reviewer_operation": "site-review-sGm1SJaxj01QB2mjnVUL3O3x4i_QUBik8Um9i0SlgMM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v1 paragraph on p. 15 reduces the question to the states ending in 1, because Remark 21 handles all appended zeros. Theorem 20 and the increasing-slot scan after Proposition 25 provide the written classification. The exact direct version uses Definition 6 to include c_k followed by 0 at time k+1. The only proper factors newly introduced by appending 1 are suffixes of length ℓ+1, with old suffix count plus one. Their equal-length prefixes are inside the original word. Thus the inequalities are necessary and sufficient for every slot. The printed chain display on p. 15 is read with the recurrence. The source credit and frozen bilingual statement cover precisely this classification.",
+  "source_digest": "8e07694a281cd9bba24051c343059aab8f5ed97d8c80ca3520b887808dc9b712",
+  "target_id": "proposition"
+}

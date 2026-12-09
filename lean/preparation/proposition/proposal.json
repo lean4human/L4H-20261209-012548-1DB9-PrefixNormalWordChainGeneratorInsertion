@@ -1,0 +1,90 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $c_t$ be the word after the first $t$ flips of a prefix normal word chain generator $\\sigma$ of length $n\\ge 1$.",
+      "id": "original-generator",
+      "lean_fragment": "∀ (n : Nat) (rank : Fin n ≃ Fin n) (slot : Nat),\n    0 < n → slot ≤ n →\n    PrefixNormalInsertion.validGenerator n (PrefixNormalInsertion.rankAt rank) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $0\\le k\\le n$, insert $n+1$ after the first $k$ entries of $\\sigma$.",
+      "id": "insert-largest",
+      "lean_fragment": "PrefixNormalInsertion.validGenerator (n + 1)\n      (PrefixNormalInsertion.insertRank n slot (PrefixNormalInsertion.rankAt rank))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the resulting permutation is a prefix normal word chain generator if and only if for every $0\\le t\\le k$ and every $0\\le \\ell<n$, the suffix of $c_t$ of length $\\ell$ contains strictly fewer ones than the prefix of $c_t$ of length $\\ell+1$.",
+      "id": "all-valid-slots",
+      "lean_fragment": "↔\n    ∀ time : Nat, time ≤ slot → ∀ length : Nat, length < n →\n      PrefixNormalInsertion.ones\n        (PrefixNormalInsertion.chainWord (PrefixNormalInsertion.rankAt rank) time)\n        (n - length) length <\n      PrefixNormalInsertion.ones\n        (PrefixNormalInsertion.chainWord (PrefixNormalInsertion.rankAt rank) time)\n        0 (length + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-e40a62ade65555a79b1f1fdcc478f0212d094896",
+  "reading": {
+    "en": {
+      "contribution": "The target gives a necessary and sufficient test from the original states for every slot. The earliest failing state determines all valid positions.",
+      "credit": "Duncan Adamson, Moritz Dudey, Pamela Fleischmann and Annika Huch pose the question in arXiv:2508.19619v1, §3, p. 15. Their Remark 21 and the algorithm after Proposition 25 give the reduction and cutoff, with Theorem 20 giving a factor test for each swap. The registered inequality writes that test in terms of the original chain.",
+      "motivation": "The paper asks which positions can receive the largest new entry while preserving all prefix-normal chain states.",
+      "statement": "Let $c_t$ be the word after the first $t$ flips of a prefix normal word chain generator $\\sigma$ of length $n\\ge 1$. For every $0\\le k\\le n$, insert $n+1$ after the first $k$ entries of $\\sigma$. Prove that the resulting permutation is a prefix normal word chain generator if and only if for every $0\\le t\\le k$ and every $0\\le \\ell<n$, the suffix of $c_t$ of length $\\ell$ contains strictly fewer ones than the prefix of $c_t$ of length $\\ell+1$. In particular, the valid slots are exactly those before the first time when such an inequality fails.",
+      "title": "Valid Insertion Positions in Prefix Normal Word Chain Generators"
+    },
+    "zh": {
+      "contribution": "Lean 目标用原词链的前缀与后缀计数给出每个插入位置的充要条件。首次失败的状态确定有效位置的截止点。",
+      "credit": "Duncan Adamson、Moritz Dudey、Pamela Fleischmann 和 Annika Huch 在 arXiv:2508.19619v1 第 3 节第 15 页提出该问。注记 21 和命题 25 后的算法给出归约和停止规则，定理 20 给出交换的因子判据。登记命题把判据写成原词链上的计数不等式。",
+      "motivation": "原文询问把最大的新编号插入哪些位置后，整条词链仍保持前缀正规。",
+      "statement": "设 $\\sigma$ 是长度 $n\\ge 1$ 的前缀正规词链生成元，$c_t$ 是按其顺序翻转前 $t$ 个位置后得到的词。对每个 $0\\le k\\le n$，把 $n+1$ 插在 $\\sigma$ 的前 $k$ 项之后。证明所得排列仍是前缀正规词链生成元，当且仅当对每个 $0\\le t\\le k$ 和每个 $0\\le \\ell<n$，$c_t$ 的长度为 $\\ell$ 的后缀中 1 的个数严格少于长度为 $\\ell+1$ 的前缀中 1 的个数。有效插入位置恰好对应于这一不等式首次失败之前的时刻。",
+      "title": "前缀正规词链生成元的有效插入位置"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-012548-1DB9-PrefixNormalWordChainGeneratorInsertion",
+  "review_scope": {
+    "boundary_cases": "The complete original and extended chains include both endpoints. Empty old suffixes and both extreme insertion slots are included.",
+    "correspondence": {
+      "conclusion": "Insertion preserves generator validity exactly when all indicated strict suffix-to-prefix comparisons hold.",
+      "correspondence": "Appended zeros preserve prefix normality. Appended ones introduce only the proper suffix comparisons shown in the target. The full-word comparison is reflexive.",
+      "definitions": "Definitions 2 and 6 provide prefix normality and the complete flip recurrence. Positions and flip ranks are zero-based in Lean.",
+      "hypotheses": "An arbitrary positive-length prefix-normal generator and an arbitrary insertion slot from 0 to n.",
+      "reviewer": "site-review-sGm1SJaxj01QB2mjnVUL3O3x4i_QUBik8Um9i0SlgMM",
+      "scope": "All slots of a fixed generator. The same-paper questions on all-pairs connectivity, validity of arbitrary adjacent exchanges and characterization of extension-critical words have separate targets.",
+      "source_statement": "arXiv:2508.19619v1, §3, p. 15, paragraph beginning “Going one step further”, also at https://arxiv.org/html/2508.19619v1#S3.p12."
+    },
+    "dependencies": "Mathlib.Logic.Equiv.Defs and elementary natural-number definitions. The proof imports Target only.",
+    "domains": "Finite binary words and inverse permutations of Fin n. The counted factors lie within the original or extended word length.",
+    "nonvacuity": "Insertion at slot 0 is always valid, and slot n always fails when n is positive.",
+    "preparer": "site-publication-e40a62ade65555a79b1f1fdcc478f0212d094896",
+    "reviewer": "site-review-sGm1SJaxj01QB2mjnVUL3O3x4i_QUBik8Um9i0SlgMM",
+    "source_sha256": "8e07694a281cd9bba24051c343059aab8f5ed97d8c80ca3520b887808dc9b712",
+    "target_digest": "a27bf41d9c146449315b136927e594334aa448041693dc20250ff4ee5692ea5a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Duncan Adamson",
+      "Moritz Dudey",
+      "Pamela Fleischmann",
+      "Annika Huch"
+    ],
+    "locator": "arXiv:2508.19619v1, §3, p. 15, paragraph beginning “Going one step further”, including “In which cases will the new generator (not) be prefix normal?” Theorem 20 and the insertion discussion and algorithm on pp. 14–16 supply the ingredients of the criterion.",
+    "path": "README.md",
+    "prior_credit": "Adamson, Dudey, Fleischmann and Huch supply the adjacent-swap criterion in Theorem 20, preservation under appending 0 in Remark 21, and the insertion algorithm and stopping rule on p. 16. The stated suffix-count test follows by applying the prefix normality definition to the proper suffixes of the states formed by appending 1.",
+    "revision": "e40a62ade65555a79b1f1fdcc478f0212d094896",
+    "sha256": "8e07694a281cd9bba24051c343059aab8f5ed97d8c80ca3520b887808dc9b712"
+  },
+  "source_digest": "8e07694a281cd9bba24051c343059aab8f5ed97d8c80ca3520b887808dc9b712",
+  "sources": {
+    "README.md": {
+      "sha256": "8e07694a281cd9bba24051c343059aab8f5ed97d8c80ca3520b887808dc9b712"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Logic.Equiv.Defs\n\n/-- Number of ones in a factor starting at the zero-based position `start`. -/\ndef PrefixNormalInsertion.ones (word : Nat → Nat) (start length : Nat) : Nat :=\n  match length with\n  | 0 => 0\n  | length + 1 => PrefixNormalInsertion.ones word start length + word (start + length)\n\n/-- Each factor has at most as many ones as the equally long prefix. -/\ndef PrefixNormalInsertion.prefixNormal (n : Nat) (word : Nat → Nat) : Prop :=\n  ∀ start length : Nat, start + length ≤ n →\n    PrefixNormalInsertion.ones word start length ≤ PrefixNormalInsertion.ones word 0 length\n\n/-- The inverse of the flip-order permutation, extended outside the word. -/\ndef PrefixNormalInsertion.rankAt {n : Nat} (rank : Fin n ≃ Fin n) (position : Nat) : Nat :=\n  if h : position < n then (rank ⟨position, h⟩).val else 0\n\n/-- The word left after `time` flips. A coordinate is still 1 if its flip is pending. -/\ndef PrefixNormalInsertion.chainWord (rank : Nat → Nat) (time position : Nat) : Nat :=\n  if time ≤ rank position then 1 else 0\n\n/-- Insert the flip of coordinate `n` after the first `slot` old flips. -/\ndef PrefixNormalInsertion.insertRank (n slot : Nat) (rank : Nat → Nat) (position : Nat) : Nat :=\n  if position = n then slot\n  else if rank position < slot then rank position else rank position + 1\n\n/-- All chain states, from the initial word to the word after the final flip. -/\ndef PrefixNormalInsertion.validGenerator (n : Nat) (rank : Nat → Nat) : Prop :=\n  ∀ time : Nat, time ≤ n → PrefixNormalInsertion.prefixNormal n (PrefixNormalInsertion.chainWord rank time)\n\n/-- For every insertion slot, test only suffixes of the original chain states\n    up to and including the insertion time. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : Nat) (rank : Fin n ≃ Fin n) (slot : Nat),\n    0 < n → slot ≤ n →\n    PrefixNormalInsertion.validGenerator n (PrefixNormalInsertion.rankAt rank) →\n    (PrefixNormalInsertion.validGenerator (n + 1)\n      (PrefixNormalInsertion.insertRank n slot (PrefixNormalInsertion.rankAt rank)) ↔\n    ∀ time : Nat, time ≤ slot → ∀ length : Nat, length < n →\n      PrefixNormalInsertion.ones\n        (PrefixNormalInsertion.chainWord (PrefixNormalInsertion.rankAt rank) time)\n        (n - length) length <\n      PrefixNormalInsertion.ones\n        (PrefixNormalInsertion.chainWord (PrefixNormalInsertion.rankAt rank) time)\n        0 (length + 1))\n",
+    "state": "preparing",
+    "target_digest": "a27bf41d9c146449315b136927e594334aa448041693dc20250ff4ee5692ea5a"
+  },
+  "target_id": "proposition"
+}
