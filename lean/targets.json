@@ -24,6 +24,30 @@
           "value": "只比较原词链各状态的前缀和后缀计数，就能确定在固定生成元中插入最大元素的全部有效位置。首次不等式失败的状态给出确切的截止位置。"
         }
       },
+      "review": {
+        "boundary_cases": "The complete original and extended chains include both endpoints. Empty old suffixes and both extreme insertion slots are included.",
+        "correspondence": {
+          "conclusion": "Insertion preserves generator validity exactly when all indicated strict suffix-to-prefix comparisons hold.",
+          "correspondence": "Appended zeros preserve prefix normality. Appended ones introduce only the proper suffix comparisons shown in the target. The full-word comparison is reflexive.",
+          "definitions": "Definitions 2 and 6 provide prefix normality and the complete flip recurrence. Positions and flip ranks are zero-based in Lean.",
+          "hypotheses": "An arbitrary positive-length prefix-normal generator and an arbitrary insertion slot from 0 to n.",
+          "reviewer": "site-review-sGm1SJaxj01QB2mjnVUL3O3x4i_QUBik8Um9i0SlgMM",
+          "scope": "All slots of a fixed generator. The same-paper questions on all-pairs connectivity, validity of arbitrary adjacent exchanges and characterization of extension-critical words have separate targets.",
+          "source_statement": "arXiv:2508.19619v1, §3, p. 15, paragraph beginning “Going one step further”, also at https://arxiv.org/html/2508.19619v1#S3.p12."
+        },
+        "dependencies": "Mathlib.Logic.Equiv.Defs and elementary natural-number definitions. The proof imports Target only.",
+        "domains": "Finite binary words and inverse permutations of Fin n. The counted factors lie within the original or extended word length.",
+        "evidence": {
+          "audit_sha256": "29a41275e2fffc6789295e9b06de78cc938bb4f758a69fa26b8c624dc60289f0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2b89ef0e793b512253bd270766488691c62ed31b848926bba593b80d3078bc4e"
+        },
+        "nonvacuity": "Insertion at slot 0 is always valid, and slot n always fails when n is positive.",
+        "preparer": "site-publication-e40a62ade65555a79b1f1fdcc478f0212d094896",
+        "reviewer": "site-review-sGm1SJaxj01QB2mjnVUL3O3x4i_QUBik8Um9i0SlgMM",
+        "source_sha256": "8e07694a281cd9bba24051c343059aab8f5ed97d8c80ca3520b887808dc9b712",
+        "target_digest": "a27bf41d9c146449315b136927e594334aa448041693dc20250ff4ee5692ea5a"
+      },
       "source": {
         "authors": [
           "Duncan Adamson",
@@ -37,7 +61,7 @@
         "revision": "e40a62ade65555a79b1f1fdcc478f0212d094896",
         "sha256": "8e07694a281cd9bba24051c343059aab8f5ed97d8c80ca3520b887808dc9b712"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a27bf41d9c146449315b136927e594334aa448041693dc20250ff4ee5692ea5a"
     }
   }
